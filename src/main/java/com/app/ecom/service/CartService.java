@@ -66,11 +66,14 @@ private final UserRepository userRepository;
          return false;
     }
 
-    public List<CartItem> getCartItemsByUser(String userId) {
-        Optional<User> userOpt = userRepository.findById(Long.valueOf(userId));
-        if(userOpt.isPresent()){
-            return cartItemRepository.findByUserId(Long.valueOf(userId));
-        }
-        return null;
+    public List<CartItem> getCart(String userId) {
+      return userRepository.findById(Long.valueOf(userId))
+              .map(cartItemRepository::findByUser)
+              .orElse(List.of());
+    }
+
+    public void clearCart(String userId) {
+         userRepository.findById(Long.valueOf(userId)).ifPresent(cartItemRepository::deleteByUser);
+
     }
 }

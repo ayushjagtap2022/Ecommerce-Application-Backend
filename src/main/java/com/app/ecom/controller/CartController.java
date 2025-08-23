@@ -31,11 +31,7 @@ public class CartController {
                :ResponseEntity.notFound().build();
 }
 @GetMapping
-    public ResponseEntity<List<CartItem>> getCartItemsByUser(@RequestHeader("X-User-ID") String userId){
-      List<CartItem> cartItems =cartService.getCartItemsByUser(userId);
-if(cartItems!=null){
-    return  new ResponseEntity<>(cartItems,HttpStatus.OK);
-}
-return ResponseEntity.notFound().build();
+    public ResponseEntity<List<CartItem>> getCart(@RequestHeader("X-User-ID") String userId){
+      return ResponseEntity.ok(cartService.getCart(userId));
     }
 }
